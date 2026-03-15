@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arzum Ferace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow-x:hidden;
+font-family:Poppins;
+background:#0a0a0a;
+color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+.video-bg{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+object-fit:cover;
+z-index:-3;
+filter:brightness(0.45);
+}
+
+/* COLOR OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at center,#ff2e8844,#000000dd);
+z-index:-2;
+}
+
+/* INTRO SCREEN */
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+z-index:9999;
+animation:introFade 1.5s 5s forwards;
+padding:20px;
+}
+
+#intro h1{
+font-size:clamp(42px,7vw,82px);
+font-family:"Playfair Display";
+color:#ff4f8b;
+letter-spacing:6px;
+margin-bottom:15px;
+animation:introZoom 1.8s ease;
+}
+
+#intro p{
+font-size:clamp(16px,2.4vw,28px);
+opacity:0.9;
+}
+
+/* NAVBAR */
+
+nav{
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 6vw;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(14px);
+position:sticky;
+top:0;
+z-index:20;
+flex-wrap:wrap;
+}
+
+.logo{
+font-family:"Playfair Display";
+font-size:clamp(22px,2.6vw,34px);
+color:#ff4f8b;
+font-weight:700;
+letter-spacing:2px;
+text-shadow:0 0 20px #ff4f8b;
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+padding:9px 16px;
+border-radius:12px;
+background:rgba(255,255,255,0.1);
+transition:0.35s;
+font-size:14px;
+}
+
+.menu a:hover{
+background:#ff4f8b;
+transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+min-height:90vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px 6vw;
+}
+
+.hero h2{
+font-size:clamp(34px,5vw,64px);
+font-family:"Playfair Display";
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:720px;
+font-size:clamp(15px,2vw,19px);
+margin-bottom:35px;
+opacity:0.9;
+}
+
+/* BUTTON */
+
+.btn{
+padding:14px 32px;
+border-radius:40px;
+background:linear-gradient(45deg,#ff2e88,#ff6fa3);
+text-decoration:none;
+color:white;
+font-size:16px;
+box-shadow:0 0 20px #ff2e88;
+transition:0.35s;
+}
+
+.btn:hover{
+transform:scale(1.12);
+}
+
+/* GRID SECTION */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:28px;
+padding:90px 6vw;
+width:100%;
+max-width:1400px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.07);
+border-radius:22px;
+padding:40px;
+backdrop-filter:blur(14px);
+transition:0.35s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.13);
+}
+
+.card h3{
+font-family:"Playfair Display";
+font-size:26px;
+color:#ff4f8b;
+margin-bottom:12px;
+}
+
+/* FOOTER */
+
+footer{
+padding:30px;
+text-align:center;
+background:#000;
+margin-top:40px;
+font-size:14px;
+}
+
+/* STAR PARTICLES */
+
+.star{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white,0 0 22px #ff4f8b;
+animation:floatStar linear infinite;
+}
+
+@keyframes floatStar{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+40%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* CLICK SPARK */
+
+.spark{
+position:fixed;
+width:8px;
+height:8px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 20px white,0 0 35px #ff4f8b;
+pointer-events:none;
+animation:sparkMove 1s forwards;
+}
+
+@keyframes sparkMove{
+
+to{
+transform:translate(var(--x),var(--y)) scale(3);
+opacity:0;
+}
+
+}
+
+/* INTRO ANIMATION */
+
+@keyframes introZoom{
+
+0%{
+transform:scale(0.6);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+@keyframes introFade{
+
+to{
+opacity:0;
+visibility:hidden;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<video class="video-bg" autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-woman-shopping-in-a-fashion-store-2697/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div id="intro">
+
+<h1>Hoş Geldiniz</h1>
+<p>Arzum Ferace Tesettür ve Giyim Mağazası</p>
+
+</div>
+
+<nav>
+
+<div class="logo">Arzum Ferace</div>
+
+<div class="menu">
+<a href="#">Ana Sayfa</a>
+<a href="#about">Hakkımızda</a>
+<a href="#contact">İletişim</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h2>Zarafetin Yeni Adresi</h2>
+
+<p>
+Modern ve zarif tesettür giyim tasarımları ile stilinizi tamamlayın.
+</p>
+
+<a class="btn" href="https://instagram.com/arzum.ferace72">Instagram</a>
+
+</section>
+
+<section class="grid">
+
+<div class="card" id="about">
+<h3>Hakkımızda</h3>
+<p>
+Arzum Ferace modern ve zarif tesettür giyim tasarımlarıyla şıklığı bir araya getirir.
+</p>
+</div>
+
+<div class="card">
+<h3>Kalite</h3>
+<p>
+Her ürünümüzde kaliteli kumaş ve özenli tasarım kullanılır.
+</p>
+</div>
+
+<div class="card" id="contact">
+<h3>İletişim</h3>
+<p>
+Adres ve bilgi için bize ulaşabilirsiniz.
+<br><br>
+📞 0531 359 1325
+</p>
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Arzum Ferace
+
+</footer>
+
+<script>
+
+/* FLOATING STARS */
+
+for(let i=0;i<80;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.style.left=Math.random()*100+"%"
+star.style.top=Math.random()*100+"%"
+star.style.animationDuration=(6+Math.random()*8)+"s"
+
+document.body.appendChild(star)
+
+}
+
+/* CLICK SPARK */
+
+document.addEventListener("click",e=>{
+
+for(let i=0;i<35;i++){
+
+let s=document.createElement("div")
+
+s.className="spark"
+
+let x=(Math.random()-0.5)*400+"px"
+let y=(Math.random()-0.5)*400+"px"
+
+s.style.left=e.clientX+"px"
+s.style.top=e.clientY+"px"
+
+s.style.setProperty("--x",x)
+s.style.setProperty("--y",y)
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),1000)
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
